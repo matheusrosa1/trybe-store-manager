@@ -29,12 +29,12 @@ const productsFromModel = [
 ];
 
 const productFromDB = {
-  id: 1,
+  id: 42,
   name: 'Martelo de Thor',
 };
 
 const productFromModel = {
-  id: 1,
+  id: 42,
   name: 'Martelo de Thor',
 };
 
