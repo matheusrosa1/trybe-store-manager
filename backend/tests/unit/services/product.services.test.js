@@ -1,7 +1,8 @@
 const { expect } = require('chai');
 const sinon = require('sinon');
 const { productService } = require('../../../src/services');
-const { productsFromModel, productFromServiceNotFound } = require('../../mocks/product.mock');
+const { productsFromModel,
+  productFromModel } = require('../../mocks/product.mock');
 const { productModel } = require('../../../src/models');
 
 describe('Realizando testes - PRODUCT SERVICE:', function () {
@@ -30,13 +31,30 @@ describe('Realizando testes - PRODUCT SERVICE:', function () {
     expect(responseService.data).to.have.lengthOf(3);
   });
 
-  it('Rebendo um produto de ID não encontrado0', async function () {
-    sinon.stub(productModel, 'findById').resolves(productFromServiceNotFound);
+  it('Recuperando um produto por id com sucesso', async function () { 
+    sinon.stub(productModel, 'findById').resolves(productFromModel);
+    const responseData = {
+      id: 42,
+      name: 'Martelo de Thor',  
+    };
+    const inputData = 42;
+    
+    const responseService = await productService.getProductById(inputData);
+
+    expect(responseService.status).to.equal('SUCCESSFUL');
+    expect(responseService.data).to.be.deep.equal(responseData);
+  });
+
+  it('Rebendo um produto de ID não encontrado', async function () {
+    sinon.stub(productModel, 'findById').resolves(undefined);
     const inputData = 99999;
     
     const responseService = await productService.getProductById(inputData);
 
     expect(responseService.status).to.equal('NOT_FOUND');
     expect(responseService.data).to.be.deep.equal({ message: 'Product not found' });
+  });
+  afterEach(function () { 
+    sinon.restore();
   });
 });

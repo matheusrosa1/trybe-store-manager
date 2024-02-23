@@ -43,10 +43,15 @@ const productsFromServiceSuccessful = {
   data: productFromModel,
 };
 
-const productsFromServiceNotFound = {
+const productFromServiceSuccesful = {
+  status: 'SUCCESSFUL',
+  data: productFromModel,
+};  
+
+const productFromServiceNotFound = {
   status: 'NOT_FOUND',
   data: {
-    message: 'Product not found',
+    message: 'message',
   },
 };
 
@@ -56,5 +61,6 @@ module.exports = {
   productsFromModel,
   productFromDB,
   productFromModel,
-  productsFromServiceNotFound,
+  productFromServiceNotFound,
+  productFromServiceSuccesful,
 };
