@@ -1,0 +1,42 @@
+const { expect } = require('chai');
+const sinon = require('sinon');
+const { productService } = require('../../../src/services');
+const { productsFromModel, productFromServiceNotFound } = require('../../mocks/product.mock');
+const { productModel } = require('../../../src/models');
+
+describe('Realizando testes - PRODUCT SERVICE:', function () {
+  it('Recuperando os produtos com sucesso', async function () {
+    sinon.stub(productModel, 'findAll').resolves(productsFromModel);
+
+    const responseData = [
+      {
+        id: 1,
+        name: 'Martelo de Thor',
+      },
+      {
+        id: 2,
+        name: 'Traje de encolhimento',
+      },
+      {
+        id: 3,
+        name: 'Escudo do CapitÃ£o AmÃ©rica',
+      },
+    ];
+
+    const responseService = await productService.getProducts();
+    expect(responseService.status).to.equal('SUCCESSFUL');
+    expect(responseService.data).to.be.an('array');
+    expect(responseService.data).to.be.deep.equal(responseData);
+    expect(responseService.data).to.have.lengthOf(3);
+  });
+
+  it('Rebendo um produto de ID não encontrado0', async function () {
+    sinon.stub(productModel, 'findById').resolves(productFromServiceNotFound);
+    const inputData = 99999;
+    
+    const responseService = await productService.getProductById(inputData);
+
+    expect(responseService.status).to.equal('NOT_FOUND');
+    expect(responseService.data).to.be.deep.equal({ message: 'Product not found' });
+  });
+});

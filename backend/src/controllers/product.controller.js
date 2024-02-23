@@ -1,5 +1,5 @@
-const mapStatusHTTP = require('../mapStatusHTTP');
 const { productService } = require('../services');
+const mapStatusHTTP = require('../utils/mapStatusHTTP');
 
 const getProducts = async (_req, res) => {
   const { status, data } = await productService.getProducts();
@@ -7,14 +7,13 @@ const getProducts = async (_req, res) => {
 };
 
 const getProductById = async (req, res) => {
-  try {
-    const { productId } = req.params;
-    const { status, data } = await productService.getProductById(productId);
-    return res.status(mapStatusHTTP(status)).json(data);
-  } catch (error) {
-    console.error('Erro no controlador getProductById:', error);
+/*   try { */
+  const { productId } = req.params;
+  const { status, data } = await productService.getProductById(productId);
+  return res.status(mapStatusHTTP(status)).json(data);
+/*   } catch (error) {
     return res.status(500).json({ error: 'Erro interno do servidor.' });
-  }
+  } */
 };
 
 module.exports = {

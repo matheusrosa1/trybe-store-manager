@@ -38,9 +38,23 @@ const productFromModel = {
   name: 'Martelo de Thor',
 };
 
+const productsFromServiceSuccessful = {
+  status: 'SUCCESSFUL',
+  data: productFromModel,
+};
+
+const productsFromServiceNotFound = {
+  status: 'NOT_FOUND',
+  data: {
+    message: 'Product not found',
+  },
+};
+
 module.exports = {
+  productsFromServiceSuccessful,
   productsFromDB,
   productsFromModel,
   productFromDB,
   productFromModel,
+  productsFromServiceNotFound,
 };
