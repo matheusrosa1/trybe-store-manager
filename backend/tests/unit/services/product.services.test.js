@@ -2,7 +2,8 @@ const { expect } = require('chai');
 const sinon = require('sinon');
 const { productsService } = require('../../../src/services');
 const { productsFromModel,
-  productFromModel } = require('../../mocks/product.mock');
+  productFromModel, 
+  newProductFromModel } = require('../../mocks/product.mock');
 const { productsModel } = require('../../../src/models');
 
 describe('Realizando testes - PRODUCT SERVICE:', function () {
@@ -54,6 +55,27 @@ describe('Realizando testes - PRODUCT SERVICE:', function () {
     expect(responseService.status).to.equal('NOT_FOUND');
     expect(responseService.data).to.be.deep.equal({ message: 'Product not found' });
   });
+
+  it('Criando um novo produto com sucesso', async function () {
+    sinon.stub(productsModel, 'insert').resolves(99);
+    sinon.stub(productsModel, 'findById').resolves(newProductFromModel);
+
+    const inputData = {
+      name: 'xablau',
+    };
+
+    const responseData = {
+      id: 99,
+      name: 'xablau', 
+    };
+
+    const responseService = await productsService.createProduct(inputData);
+
+    expect(responseService.status).to.equal('CREATED');
+    expect(responseService.data).to.be.an('object'); 
+    expect(responseService.data).to.be.deep.equal(responseData);
+  });
+  
   afterEach(function () { 
     sinon.restore();
   });

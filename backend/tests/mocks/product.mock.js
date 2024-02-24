@@ -38,6 +38,11 @@ const productFromModel = {
   name: 'Martelo de Thor',
 };
 
+const newProductFromModel = {
+  id: 99,
+  name: 'Computador',
+};
+
 const productsFromServiceSuccessful = {
   status: 'SUCCESSFUL',
   data: productsFromModel,
@@ -55,6 +60,11 @@ const productFromServiceNotFound = {
   },
 };
 
+const newProductFromServiceSuccessful = {
+  status: 'CREATED',
+  data: newProductFromModel,
+};
+
 module.exports = {
   productsFromServiceSuccessful,
   productsFromDB,
@@ -63,4 +73,6 @@ module.exports = {
   productFromModel,
   productFromServiceNotFound,
   productFromServiceSuccesful,
+  newProductFromModel,
+  newProductFromServiceSuccessful,
 };
