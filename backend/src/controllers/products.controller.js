@@ -7,13 +7,14 @@ const getProducts = async (_req, res) => {
 };
 
 const getProductById = async (req, res) => {
-/*   try { */
-  const { productId } = req.params;
-  const { status, data } = await productsService.getProductById(productId);
-  return res.status(mapStatusHTTP(status)).json(data);
-/*   } catch (error) {
+  try { 
+    const { productId } = req.params;
+    const { status, data } = await productsService.getProductById(productId);
+    return res.status(mapStatusHTTP(status)).json(data);
+  } catch (error) {
+    console.error(error.message);
     return res.status(500).json({ error: 'Erro interno do servidor.' });
-  } */
+  }
 };
 
 module.exports = {
