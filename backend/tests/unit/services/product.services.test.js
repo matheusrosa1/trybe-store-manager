@@ -61,12 +61,12 @@ describe('Realizando testes - PRODUCT SERVICE:', function () {
     sinon.stub(productsModel, 'findById').resolves(newProductFromModel);
 
     const inputData = {
-      name: 'xablau',
+      name: 'Computador',
     };
 
     const responseData = {
       id: 99,
-      name: 'xablau', 
+      name: 'Computador', 
     };
 
     const responseService = await productsService.createProduct(inputData);
