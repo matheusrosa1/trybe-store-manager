@@ -1,21 +1,21 @@
-const dates = '2024-02-24T16:46:30.000Z';
+const dateExample = '2024-02-24T16:46:30.000Z';
 
 const salesProductsFromDB = [
   {
     saleId: 1,
-    date: dates,
+    date: dateExample,
     productId: 1,
     quantity: 5,
   },
   {
     saleId: 1,
-    date: dates,
+    date: dateExample,
     productId: 2,
     quantity: 10,
   },
   {
     saleId: 2,
-    date: dates,
+    date: dateExample,
     productId: 3,
     quantity: 15,
   },
@@ -24,19 +24,19 @@ const salesProductsFromDB = [
 const salesProductsFromModel = [
   {
     saleId: 1,
-    date: dates,
+    date: dateExample,
     productId: 1,
     quantity: 5,
   },
   {
     saleId: 1,
-    date: dates,
+    date: dateExample,
     productId: 2,
     quantity: 10,
   },
   {
     saleId: 2,
-    date: dates,
+    date: dateExample,
     productId: 3,
     quantity: 15,
   },
@@ -44,12 +44,12 @@ const salesProductsFromModel = [
 
 const saleProductsByIdFromDB = [
   {
-    date: dates,
+    date: dateExample,
     productId: 1,
     quantity: 5,
   },
   {
-    date: dates,
+    date: dateExample,
     productId: 2,
     quantity: 10,
   },
@@ -57,12 +57,12 @@ const saleProductsByIdFromDB = [
 
 const saleProductsByIdFromModel = [
   {
-    date: dates,
+    date: dateExample,
     productId: 1,
     quantity: 5,
   },
   {
-    date: dates,
+    date: dateExample,
     productId: 2,
     quantity: 10,
   },
