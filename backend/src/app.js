@@ -7,7 +7,7 @@ app.use(express.json());
 
 app.use('/products', productsRoutes);
 
-app.use('/sales', salesProductsRoutes);
+app.use('/sales', salesProductsRoutes); //
 
 // não remova esse endpoint, é para o avaliador funcionar
 app.get('/', (_request, response) => {

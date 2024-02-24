@@ -17,7 +17,18 @@ const getProductById = async (req, res) => {
   }
 };
 
+const postNewProduct = async (req, res) => {
+  try {
+    const { status, data } = await productsService.createProduct(req.body);
+    return res.status(mapStatusHTTP(status)).json(data);
+  } catch (error) {
+    console.error(error.message);
+    return res.status(500).json({ error: 'Erro interno do servidor.' });
+  }
+};
+
 module.exports = {
   getProducts,
   getProductById,
+  postNewProduct,
 };

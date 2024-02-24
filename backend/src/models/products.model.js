@@ -1,3 +1,5 @@
+const { getFormattedColumnNames, 
+  getFormattedPlaceholders } = require('../utils/generateFormattedQuery');
 const connection = require('./connection');
 
 const findAll = async () => {
@@ -11,7 +13,19 @@ const findById = async (productId) => {
   return product;
 };
 
+const insert = async (productData) => {
+  const columns = getFormattedColumnNames(productData);
+  const placeholders = getFormattedPlaceholders(productData);
+  const query = `INSERT INTO products (${columns}) VALUE (${placeholders})`;
+
+  const [{ insertId }] = await connection.execute(query, [...Object.values(productData)]);
+  // MESMA COISA QUE:
+  // await connection.execute(`INSERT INTO products (${columns}) VALUE (${placeholders})`, [valores a serem inseridos passado no data])
+  return insertId;
+};
+
 module.exports = {
   findAll,
   findById,
+  insert,
 };

@@ -23,7 +23,7 @@ describe('Realizando testes - SALES PRODUCTS CONTROLLER:', function () {
     expect(res.json).to.have.been.calledWith(salesProductsFromModel);
   });
 
-  it.only('Recupera um saleProducts por id com sucesso', async function () {
+  it('Recupera um saleProducts por id com sucesso', async function () {
     sinon.stub(salesProductsService, 'getSaleProductsById').resolves(saleProductsByIdFromServiceSuccesful);
 
     const saleId = 1;
