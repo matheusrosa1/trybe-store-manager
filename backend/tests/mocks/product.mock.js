@@ -40,7 +40,7 @@ const productFromModel = {
 
 const productsFromServiceSuccessful = {
   status: 'SUCCESSFUL',
-  data: productFromModel,
+  data: productsFromModel,
 };
 
 const productFromServiceSuccesful = {

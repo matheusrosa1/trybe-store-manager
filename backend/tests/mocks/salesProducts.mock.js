@@ -68,9 +68,29 @@ const saleProductsByIdFromModel = [
   },
 ];
 
+const salesProductsFromServiceSuccesful = {
+  status: 'SUCCESSFUL',
+  data: salesProductsFromModel,
+};
+
+const saleProductsByIdFromServiceSuccesful = {
+  status: 'SUCCESSFUL',
+  data: saleProductsByIdFromModel,
+};
+
+const salesProductsFromServiceNotFound = {
+  status: 'NOT_FOUND',
+  data: {
+    message: 'message',
+  },
+};
+
 module.exports = {
   salesProductsFromDB,
   salesProductsFromModel,
   saleProductsByIdFromDB,
   saleProductsByIdFromModel,
+  salesProductsFromServiceSuccesful,
+  salesProductsFromServiceNotFound,
+  saleProductsByIdFromServiceSuccesful,
 };

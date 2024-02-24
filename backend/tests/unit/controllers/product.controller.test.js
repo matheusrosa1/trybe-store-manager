@@ -5,7 +5,7 @@ const sinonChai = require('sinon-chai');
 
 chai.use(sinonChai);
 const { productsService } = require('../../../src/services');
-const { productsFromServiceSuccessful } = require('../../mocks/product.mock');
+const { productsFromServiceSuccessful, productsFromModel, productFromModel } = require('../../mocks/product.mock');
 const { productsController } = require('../../../src/controllers');
 
 describe('Realizando testes - PRODUCT CONTR0LLER:', function () {
@@ -20,6 +20,7 @@ describe('Realizando testes - PRODUCT CONTR0LLER:', function () {
 
     await productsController.getProducts(req, res);
     expect(res.status).to.have.been.calledWith(200);
+    expect(res.json).to.have.been.calledWith(productsFromModel);
   });
 
   it('Recupera um produto por id com sucesso', async function () {
@@ -39,6 +40,7 @@ describe('Realizando testes - PRODUCT CONTR0LLER:', function () {
 
     await productsController.getProductById(req, res);
     expect(res.status).to.have.been.calledWith(200);
+    expect(res.json).to.have.been.calledWith(productFromModel);
   });
   afterEach(function () { 
     sinon.restore();
