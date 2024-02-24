@@ -1,5 +1,5 @@
-const productController = require('./product.controller');
+const productsController = require('./products.controller');
 
 module.exports = {
-  productController,
+  productsController,
 };

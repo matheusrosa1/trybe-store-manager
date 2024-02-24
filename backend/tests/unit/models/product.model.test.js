@@ -1,6 +1,6 @@
 const { expect } = require('chai');
 const sinon = require('sinon');
-const { productModel } = require('../../../src/models');
+const { productsModel } = require('../../../src/models');
 
 const { productsFromDB, productFromDB, productFromModel } = require('../../mocks/product.mock');
 
@@ -10,7 +10,7 @@ describe('Realizando testes - PRODUCT MODEL:', function () {
   it('Recuperando os produtos com sucesso', async function () {
     sinon.stub(connection, 'execute').resolves([productsFromDB]);
 
-    const products = await productModel.findAll();
+    const products = await productsModel.findAll();
     expect(products).to.be.an('array');
     expect(products).to.have.lengthOf(3);
     expect(products).to.be.equal(productsFromDB);
@@ -20,7 +20,7 @@ describe('Realizando testes - PRODUCT MODEL:', function () {
     sinon.stub(connection, 'execute').resolves([[productFromDB]]);
 
     const inputData = 42;
-    const product = await productModel.findById(inputData);
+    const product = await productsModel.findById(inputData);
     expect(product).to.be.deep.equal(productFromModel);
   });
   afterEach(function () { 

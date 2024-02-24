@@ -1,13 +1,13 @@
 const { expect } = require('chai');
 const sinon = require('sinon');
-const { productService } = require('../../../src/services');
+const { productsService } = require('../../../src/services');
 const { productsFromModel,
   productFromModel } = require('../../mocks/product.mock');
-const { productModel } = require('../../../src/models');
+const { productsModel } = require('../../../src/models');
 
 describe('Realizando testes - PRODUCT SERVICE:', function () {
   it('Recuperando os produtos com sucesso', async function () {
-    sinon.stub(productModel, 'findAll').resolves(productsFromModel);
+    sinon.stub(productsModel, 'findAll').resolves(productsFromModel);
 
     const responseData = [
       {
@@ -24,7 +24,7 @@ describe('Realizando testes - PRODUCT SERVICE:', function () {
       },
     ];
 
-    const responseService = await productService.getProducts();
+    const responseService = await productsService.getProducts();
     expect(responseService.status).to.equal('SUCCESSFUL');
     expect(responseService.data).to.be.an('array');
     expect(responseService.data).to.be.deep.equal(responseData);
@@ -32,24 +32,24 @@ describe('Realizando testes - PRODUCT SERVICE:', function () {
   });
 
   it('Recuperando um produto por id com sucesso', async function () { 
-    sinon.stub(productModel, 'findById').resolves(productFromModel);
+    sinon.stub(productsModel, 'findById').resolves(productFromModel);
     const responseData = {
       id: 42,
       name: 'Martelo de Thor',  
     };
     const inputData = 42;
     
-    const responseService = await productService.getProductById(inputData);
+    const responseService = await productsService.getProductById(inputData);
 
     expect(responseService.status).to.equal('SUCCESSFUL');
     expect(responseService.data).to.be.deep.equal(responseData);
   });
 
   it('Rebendo um produto de ID não encontrado', async function () {
-    sinon.stub(productModel, 'findById').resolves(undefined);
+    sinon.stub(productsModel, 'findById').resolves(undefined);
     const inputData = 99999;
     
-    const responseService = await productService.getProductById(inputData);
+    const responseService = await productsService.getProductById(inputData);
 
     expect(responseService.status).to.equal('NOT_FOUND');
     expect(responseService.data).to.be.deep.equal({ message: 'Product not found' });
