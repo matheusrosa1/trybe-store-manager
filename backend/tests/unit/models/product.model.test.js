@@ -23,6 +23,17 @@ describe('Realizando testes - PRODUCT MODEL:', function () {
     const product = await productsModel.findById(inputData);
     expect(product).to.be.deep.equal(productFromModel);
   });
+
+  it('Cadastrando um novo produto com sucesso', async function () {
+    sinon.stub(connection, 'execute').resolves([{ insertId: 42 }]);
+
+    const inputData = { name: 'xablau' };
+    const insertId = await productsModel.insert(inputData);
+
+    expect(insertId).to.be.a('number');
+    expect(insertId).to.equal(42);
+  });
+
   afterEach(function () { 
     sinon.restore();
   });
