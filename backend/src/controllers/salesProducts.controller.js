@@ -1,11 +1,23 @@
 const { salesProductsService } = require('../services');
 const mapStatusHTTP = require('../utils/mapStatusHTTP');
 
-const getSaleProducts = async (_req, res) => {
-  const { status, data } = await salesProductsService.getSaleProducts();
+const getSalesProducts = async (_req, res) => {
+  const { status, data } = await salesProductsService.getSalesProducts();
   res.status(mapStatusHTTP(status)).json(data);
 };
 
+const getSaleProductsById = async (req, res) => {
+  try {
+    const { saleId } = req.params;
+    const { status, data } = await salesProductsService.getSaleProductsById(saleId);
+    res.status(mapStatusHTTP(status)).json(data);
+  } catch (error) {
+    console.error(error.message);
+    return res.status(500).json({ error: 'Erro interno do servidor.' });
+  }
+};
+
 module.exports = {
-  getSaleProducts,
+  getSalesProducts,
+  getSaleProductsById,
 };
