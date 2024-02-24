@@ -1,8 +1,8 @@
 const productsService = require('./products.service');
 
-const saleProductsService = require('./saleProducts.service');
+const salesProductsService = require('./salesProducts.service');
 
 module.exports = {
   productsService,
-  saleProductsService,
+  salesProductsService,
 };

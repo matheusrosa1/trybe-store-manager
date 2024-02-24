@@ -1,7 +1,7 @@
-const { saleProductsModel } = require('../models');
+const { salesProductsModel } = require('../models');
 
 const getSaleProducts = async () => {
-  const saleProducts = await saleProductsModel.findAll();
+  const saleProducts = await salesProductsModel.findAll();
   return { status: 'SUCCESSFUL', data: saleProducts };
 };
 

@@ -1,7 +1,7 @@
 const connection = require('./connection');
 
 const findAll = async () => {
-  const [saleProducts] = await connection.execute(`
+  const [salesProducts] = await connection.execute(`
   SELECT
     SP.sale_id,
     SA.date,
@@ -12,8 +12,10 @@ const findAll = async () => {
   INNER JOIN sales AS SA
   ON SA.id = SP.sale_id
   `);
-  return saleProducts;
+  return salesProducts;
 };
+
+/* const findById = async () */
 
 module.exports = {
   findAll,

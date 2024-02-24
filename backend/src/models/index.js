@@ -1,7 +1,7 @@
 const productsModel = require('./products.model');
-const saleProductsModel = require('./saleProducts.model');
+const salesProductsModel = require('./salesProducts.model');
 
 module.exports = {
   productsModel,
-  saleProductsModel,
+  salesProductsModel,
 };

@@ -1,7 +1,7 @@
 const productsRoutes = require('./products.route');
-const saleProductsRoutes = require('./saleProducts.route');
+const salesProductsRoutes = require('./salesProducts.route');
 
 module.exports = {
   productsRoutes,
-  saleProductsRoutes,
+  salesProductsRoutes,
 };

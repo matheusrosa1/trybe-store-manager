@@ -1,0 +1,51 @@
+{
+    "client": "Thunder Client",
+    "collectionName": "Store Manager",
+    "dateExported": "2024-02-24T01:50:29.291Z",
+    "version": "1.1",
+    "folders": [],
+    "requests": [
+        {
+            "_id": "a80d3963-2d6c-4ff4-9814-7029e456e122",
+            "colId": "d84a36fc-57b1-4311-b9d9-a19aeef925a7",
+            "containerId": "",
+            "name": "Encontrar um Product por ID",
+            "url": "http://localhost:3001/products/1",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2024-02-24T01:48:15.239Z",
+            "modified": "2024-02-24T01:48:15.239Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "9bb52877-8071-41d5-aed5-a959e13aeaa9",
+            "colId": "d84a36fc-57b1-4311-b9d9-a19aeef925a7",
+            "containerId": "",
+            "name": "Encontrar todos os Sales Products",
+            "url": "http://localhost:3001/sales",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2024-02-24T01:48:26.064Z",
+            "modified": "2024-02-24T01:48:26.064Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "b34894c4-82c9-4fe6-a688-37c27e807e02",
+            "colId": "d84a36fc-57b1-4311-b9d9-a19aeef925a7",
+            "containerId": "",
+            "name": "Encontrar todos os Products",
+            "url": "http://localhost:3001/products",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2024-02-24T01:48:34.577Z",
+            "modified": "2024-02-24T01:48:34.577Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        }
+    ]
+}
