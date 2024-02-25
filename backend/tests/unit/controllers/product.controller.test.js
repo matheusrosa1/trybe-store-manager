@@ -79,6 +79,23 @@ describe('Realizando testes - PRODUCT CONTR0LLER:', function () {
     expect(res.status).to.have.been.calledWith(400);
     expect(res.json).to.have.been.calledWith({ message: '"name" is required' });
   });
+  it('Verifica se não é possível inserir um campo name com menos de 5 letras', async function () {
+    const req = {
+      params: 99,
+      body: {
+        name: 't',
+      },
+    };
+    const res = {
+      status: sinon.stub().returnsThis(),
+      json: sinon.stub(),
+    };
+
+    const next = sinon.stub();
+    await middlewares.validateProductsFields(req, res, next);
+    expect(res.status).to.have.been.calledWith(422);
+    expect(res.json).to.have.been.calledWith({ message: '"name" length must be at least 5 characters long' });
+  });
   afterEach(function () { 
     sinon.restore();
   });
