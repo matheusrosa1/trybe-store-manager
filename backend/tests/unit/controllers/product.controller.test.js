@@ -7,6 +7,7 @@ chai.use(sinonChai);
 const { productsService } = require('../../../src/services');
 const { productsFromServiceSuccessful, productsFromModel, productFromModel, newProductFromServiceSuccessful, newProductFromModel } = require('../../mocks/product.mock');
 const { productsController } = require('../../../src/controllers');
+const middlewares = require('../../../src/middlewares/index');
 
 describe('Realizando testes - PRODUCT CONTR0LLER:', function () {
   it('Recupera todos os produtos com sucesso', async function () {
@@ -60,6 +61,23 @@ describe('Realizando testes - PRODUCT CONTR0LLER:', function () {
     await productsController.postNewProduct(req, res);
     expect(res.status).to.have.been.calledWith(201);
     expect(res.json).to.have.been.calledWith(newProductFromModel);
+  });
+
+  it('Verifica se o campo name é obrigatório', async function () {
+    const req = {
+      params: 99,
+      body: { },
+    };
+    const res = {
+      status: sinon.stub().returnsThis(),
+      json: sinon.stub(),
+    };
+
+    const next = sinon.stub();
+
+    await middlewares.validateProductsFields(req, res, next);
+    expect(res.status).to.have.been.calledWith(400);
+    expect(res.json).to.have.been.calledWith({ message: '"name" is required' });
   });
   afterEach(function () { 
     sinon.restore();
