@@ -26,6 +26,28 @@ describe('Realizando testes - SALES PRODUCTS MODEL:', function () {
     expect(saleProductsById).to.be.an('array');
     expect(saleProductsById).to.be.deep.equal(saleProductsByIdFromModel);
   });
+
+  it('Cadastrando uma nova venda com sucesso', async function () {
+    sinon.stub(salesProductsModel, 'insertSales').resolves([{ insertId: 42 }]);
+    sinon.stub(salesProductsModel, 'insertSalesProducts').resolves([{ insertId: 42 }]);
+    sinon.stub(connection, 'execute').resolves([{ insertId: 42 }]);
+
+    const inputData = [
+      {
+        productId: 1,
+        quantity: 1,
+      },
+      {
+        productId: 2,
+        quantity: 5,
+      },
+    ];
+    
+    const insertId = await salesProductsModel.insert(inputData);
+    expect(insertId).to.be.a('number');
+    expect(insertId).to.equal(42);
+  });
+
   afterEach(function () {
     sinon.restore();
   });

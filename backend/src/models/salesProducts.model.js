@@ -53,5 +53,7 @@ const insert = async (saleData) => {
 module.exports = {
   findAll,
   findById,
+  insertSales,
+  insertSalesProducts,
   insert,
 };
