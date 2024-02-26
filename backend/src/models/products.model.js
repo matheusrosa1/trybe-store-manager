@@ -19,8 +19,6 @@ const insert = async (productData) => {
   const query = `INSERT INTO products (${columns}) VALUE (${placeholders})`;
 
   const [{ insertId }] = await connection.execute(query, [...Object.values(productData)]);
-  // MESMA COISA QUE:
-  // await connection.execute(`INSERT INTO products (${columns}) VALUE (${placeholders})`, [valores a serem inseridos passado no data])
   return insertId;
 };
 

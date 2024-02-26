@@ -18,13 +18,13 @@ const getSaleProductsById = async (req, res) => {
 };
 
 const postNewSale = async (req, res) => {
-  /* try { */
-  const { status, data } = await salesProductsService.createSaleProduct(req.body);
-  return res.status(mapStatusHTTP(status)).json(data);
-/*   } catch (error) {
+  try {
+    const { status, data } = await salesProductsService.createSaleProduct(req.body);
+    return res.status(mapStatusHTTP(status)).json(data);
+  } catch (error) {
     console.error(error.message);
     return res.status(500).json({ error: 'Erro interno do servidor.' });
-  } */
+  }
 };
 
 module.exports = {

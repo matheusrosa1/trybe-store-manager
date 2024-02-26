@@ -37,10 +37,7 @@ const insertSales = async () => {
 };
 
 const insertSalesProducts = async (saleId, saleData) => {
-  /*   const [{ productId, quantity }] = saleData; */
-  /*   const placeholders = getFormattedPlaceholders(saleData); */
   const query = 'INSERT INTO sales_products (sale_id, product_id, quantity) VALUES (?, ?, ?)';
-  /*   const values = saleData.map((product) => [insertId, product.productId, product.quantity]); */
   const getSales = saleData.map((sale) => connection
     .execute(query, [saleId, sale.productId, sale.quantity]));
   Promise.all([getSales]);
@@ -49,10 +46,9 @@ const insertSalesProducts = async (saleId, saleData) => {
 
 const insert = async (saleData) => { 
   const insertId = await insertSales();
-  const saleId = await insertSalesProducts(insertId, saleData /* saleData.products */);
+  const saleId = await insertSalesProducts(insertId, saleData);
   return saleId;
 };
-// .
 
 module.exports = {
   findAll,
