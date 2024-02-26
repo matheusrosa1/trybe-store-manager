@@ -14,7 +14,18 @@ const getSaleProductsById = async (saleId) => {
   return { status: 'SUCCESSFUL', data: saleProducts };
 };
 
+const createSaleProduct = async (saleData) => {
+  const insertId = await salesProductsModel.insert(saleData);
+  const newSale = await salesProductsModel.findById(insertId);
+  return { status: 'CREATED',
+    data: {
+      id: insertId,
+      itemsSold: newSale,
+    } };
+};
+
 module.exports = {
   getSalesProducts,
   getSaleProductsById,
+  createSaleProduct,
 };
