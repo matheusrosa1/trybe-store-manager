@@ -1,6 +1,3 @@
-const { getArrayFormattedColumnNames, 
-  getArrayFormattedPlaceholders } = require('../utils/generateFormattedArrayQuery');
-const { getFormattedPlaceholders } = require('../utils/generateFormattedQuery');
 const connection = require('./connection');
 
 const findAll = async () => {
@@ -40,11 +37,13 @@ const insertSales = async () => {
 };
 
 const insertSalesProducts = async (saleId, saleData) => {
-  const [{ productId, quantity }] = saleData;
+  /*   const [{ productId, quantity }] = saleData; */
   /*   const placeholders = getFormattedPlaceholders(saleData); */
   const query = 'INSERT INTO sales_products (sale_id, product_id, quantity) VALUES (?, ?, ?)';
   /*   const values = saleData.map((product) => [insertId, product.productId, product.quantity]); */
-  await connection.execute(query, [saleId, productId, quantity]);
+  const getSales = saleData.map((sale) => connection
+    .execute(query, [saleId, sale.productId, sale.quantity]));
+  Promise.all([getSales]);
   return saleId;
 };
 
