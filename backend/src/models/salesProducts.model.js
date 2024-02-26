@@ -49,7 +49,7 @@ const insertSalesProducts = async (saleId, saleData) => {
 };
 
 const insert = async (saleData) => { 
-  const insertId = await Promise.all(insertSales());
+  const insertId = await insertSales();
   const saleId = await insertSalesProducts(insertId, saleData /* saleData.products */);
   return saleId;
 };
