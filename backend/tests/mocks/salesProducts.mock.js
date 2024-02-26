@@ -69,7 +69,7 @@ const saleProductsByIdFromModel = [
 ];
 
 const newSaleProductFromModel = {
-  id: 3,
+  id: 42,
   itemsSold: [
     {
       productId: 1,
@@ -80,6 +80,11 @@ const newSaleProductFromModel = {
       quantity: 5,
     },
   ],
+};
+
+const newSaleFromServiceSuccesful = {
+  status: 'CREATED',
+  data: newSaleProductFromModel,
 };
 
 const salesProductsFromServiceSuccesful = {
@@ -108,4 +113,5 @@ module.exports = {
   salesProductsFromServiceNotFound,
   saleProductsByIdFromServiceSuccesful,
   newSaleProductFromModel,
+  newSaleFromServiceSuccesful,
 };
