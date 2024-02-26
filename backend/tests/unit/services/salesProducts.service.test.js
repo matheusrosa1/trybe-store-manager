@@ -1,7 +1,7 @@
 const { expect } = require('chai');
 const sinon = require('sinon');
 const { salesProductsModel } = require('../../../src/models');
-const { salesProductsFromModel, saleProductsByIdFromModel } = require('../../mocks/salesProducts.mock');
+const { salesProductsFromModel, saleProductsByIdFromModel, newSaleProductFromModel } = require('../../mocks/salesProducts.mock');
 const { salesProductsService } = require('../../../src/services');
 
 describe('Realizando testes - SALES PRODUCTS SERVICE:', function () {
@@ -72,6 +72,42 @@ describe('Realizando testes - SALES PRODUCTS SERVICE:', function () {
 
     expect(responseService.status).to.equal('NOT_FOUND');
     expect(responseService.data).to.be.deep.equal({ message: 'Sale not found' });
+  });
+
+  it('Adiciona uma nova venda com sucesso', async function () {
+    sinon.stub(salesProductsModel, 'insert').resolves(42);
+    sinon.stub(salesProductsModel, 'findById').resolves(newSaleProductFromModel); 
+
+    const inputData = [
+      {
+        productId: 1,
+        quantity: 1,
+      },
+      {
+        productId: 2,
+        quantity: 5,
+      },
+    ];
+
+    const responseData = {
+      id: 42,
+      itemsSold: [
+        {
+          productId: 1,
+          quantity: 1,
+        },
+        {
+          productId: 2,
+          quantity: 5,
+        },
+      ],
+    };
+
+    const responseService = await salesProductsService.createSaleProduct(inputData);
+
+    expect(responseService.status).to.equal('CREATED');
+    expect(responseService.data).to.be.an('object'); 
+    expect(responseService.data).to.be.deep.equal(responseData);
   });
 
   afterEach(function () { 
