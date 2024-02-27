@@ -22,8 +22,17 @@ const insert = async (productData) => {
   return insertId;
 };
 
+const update = async (productId, productData) => {
+  const entries = Object.entries(productData);
+  const query = `UPDATE products SET ${entries.map(([key]) => `${key} = ?`)
+    .join(', ')} WHERE id = ?`;
+
+  await connection.execute(query, [...Object.values(productData), productId]);
+};
+
 module.exports = {
   findAll,
   findById,
   insert,
+  update,
 };

@@ -17,8 +17,15 @@ const createProduct = async (productData) => {
   return { status: 'CREATED', data: newProduct };
 };
 
+const updateProduct = async (productId, productToUpdate) => {
+  await productsModel.update(productId, productToUpdate);
+  const updatedProduct = await productsModel.findById(productId);
+  return { status: 'SUCCESSFUL', data: updatedProduct };
+};
+
 module.exports = {
   getProducts,
   getProductById,
   createProduct,
+  updateProduct,
 };

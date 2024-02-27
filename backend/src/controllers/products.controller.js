@@ -27,8 +27,20 @@ const postNewProduct = async (req, res) => {
   }
 };
 
+const updateProduct = async (req, res) => {
+  try {
+    const { productId } = req.params;
+    const { status, data } = await productsService.updateProduct(productId, req.body);
+    return res.status(mapStatusHTTP(status)).json(data);
+  } catch (error) {
+    console.error(error.message);
+    return res.status(500).json({ error: 'Erro interno do servidor.' });
+  }
+};
+
 module.exports = {
   getProducts,
   getProductById,
   postNewProduct,
+  updateProduct,
 };
