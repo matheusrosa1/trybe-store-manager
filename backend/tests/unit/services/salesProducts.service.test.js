@@ -110,6 +110,9 @@ describe('Realizando testes - SALES PRODUCTS SERVICE:', function () {
     expect(responseService.data).to.be.deep.equal(responseData);
   });
 
+  /*   it('Verificando se não é possível adicionar uma sale com um productId não existente', async function () {
+    
+  }); */
   afterEach(function () { 
     sinon.restore();
   });
