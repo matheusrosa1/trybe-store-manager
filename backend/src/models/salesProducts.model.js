@@ -50,10 +50,22 @@ const insert = async (saleData) => {
   return saleId;
 };
 
+const getProductsId = async (productId) => {
+  const [productIds] = await connection.execute(
+    `SELECT
+      PR.id
+    FROM products AS PR
+    WHERE PR.id = ?`,
+    [productId],
+  );
+  return productIds;
+}; 
+
 module.exports = {
   findAll,
   findById,
   insertSales,
   insertSalesProducts,
   insert,
+  getProductsId,
 };

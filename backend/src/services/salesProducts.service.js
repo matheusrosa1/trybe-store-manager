@@ -15,6 +15,19 @@ const getSaleProductsById = async (saleId) => {
 };
 
 const createSaleProduct = async (saleData) => {
+  const getProductsIdFromSaleData = saleData.map(async (sale) => {
+    const productIds = await salesProductsModel.getProductsId(sale.productId);
+    return productIds.length > 0; // Se houver algum produto com esse ID
+  });
+  const productExistsArray = await Promise.all(getProductsIdFromSaleData); 
+
+  if (!productExistsArray.every((exists) => exists)) {
+    // Verifica se todos os elementos do productExistsArray são "true". Se pelo menos um elemento for false significa que que pelo menos um produto não foi encontrado e ai retorna NOT_FOUND
+    return {
+      status: 'NOT_FOUND',
+      data: { message: 'Product not found' },
+    };
+  }
   const insertId = await salesProductsModel.insert(saleData);
   return { status: 'CREATED',
     data: {
@@ -23,7 +36,7 @@ const createSaleProduct = async (saleData) => {
     } };
 };
 
-// .
+// . .
 
 module.exports = {
   getSalesProducts,
