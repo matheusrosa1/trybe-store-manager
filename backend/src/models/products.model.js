@@ -30,9 +30,15 @@ const update = async (productId, productData) => {
   await connection.execute(query, [...Object.values(productData), productId]);
 };
 
+const deleteProduct = async (productId) => {
+  const query = 'DELETE FROM products WHERE id = ?';
+  await connection.execute(query, [productId]);
+};
+
 module.exports = {
   findAll,
   findById,
   insert,
   update,
+  deleteProduct,
 };

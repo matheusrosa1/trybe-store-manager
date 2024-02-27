@@ -38,9 +38,21 @@ const updateProduct = async (req, res) => {
   }
 };
 
+const deleteProduct = async (req, res) => {
+  try {
+    const { productId } = req.params;
+    const { status, data } = await productsService.deleteProduct(productId);
+    return res.status(mapStatusHTTP(status)).json(data);
+  } catch (error) {
+    console.error(error.message);
+    return res.status(500).json({ error: 'Erro interno do servidor.' });
+  }
+};
+
 module.exports = {
   getProducts,
   getProductById,
   postNewProduct,
   updateProduct,
+  deleteProduct,
 };

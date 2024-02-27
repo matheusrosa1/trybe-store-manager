@@ -24,9 +24,19 @@ const updateProduct = async (productId, productToUpdate) => {
   return { status: 'SUCCESSFUL', data: updatedProduct };
 };
 
+const deleteProduct = async (productId) => {
+  const findProductById = await productsModel.findById(productId);
+  if (!findProductById) {
+    return { status: 'NOT_FOUND', data: { message: 'Product not found' } };
+  }
+  await productsModel.deleteProduct(productId);
+  return { status: 'NOT_CONTENT', data: {} };
+};
+
 module.exports = {
   getProducts,
   getProductById,
   createProduct,
   updateProduct,
+  deleteProduct,
 };
