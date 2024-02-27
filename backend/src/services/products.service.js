@@ -20,6 +20,7 @@ const createProduct = async (productData) => {
 const updateProduct = async (productId, productToUpdate) => {
   await productsModel.update(productId, productToUpdate);
   const updatedProduct = await productsModel.findById(productId);
+  if (!updatedProduct) return { status: 'NOT_FOUND', data: { message: 'Product not found' } };
   return { status: 'SUCCESSFUL', data: updatedProduct };
 };
 

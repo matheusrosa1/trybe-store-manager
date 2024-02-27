@@ -5,6 +5,6 @@ const validateProductsFields = require('../middlewares/validateProductsFields');
 route.get('/', productsController.getProducts);
 route.get('/:productId', productsController.getProductById);
 route.post('/', validateProductsFields, productsController.postNewProduct);
-route.put('/:productId', productsController.updateProduct);
+route.put('/:productId', validateProductsFields, productsController.updateProduct);
 
 module.exports = route;
