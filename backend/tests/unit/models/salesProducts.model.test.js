@@ -48,6 +48,21 @@ describe('Realizando testes - SALES PRODUCTS MODEL:', function () {
     expect(insertId).to.equal(42);
   });
 
+  it('Recuperando os productsIds com sucesso', async function () {
+    sinon.stub(salesProductsModel, 'getProductsId').resolves([{ id: 42 }]);
+
+    const inputData = [
+      {
+        productId: 1,
+        quantity: 3,
+      },
+    ];
+
+    const productId = await salesProductsModel.getProductsId(inputData);
+    expect(productId).to.be.an('array');
+    expect(productId).to.be.deep.equal([{ id: 42 }]);
+  });
+
   afterEach(function () {
     sinon.restore();
   });
