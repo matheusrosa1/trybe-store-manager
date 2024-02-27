@@ -23,6 +23,8 @@ const createSaleProduct = async (saleData) => {
     } };
 };
 
+// .
+
 module.exports = {
   getSalesProducts,
   getSaleProductsById,
