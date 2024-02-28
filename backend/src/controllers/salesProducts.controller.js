@@ -27,8 +27,20 @@ const postNewSale = async (req, res) => {
   }
 };
 
+const deleteSale = async (req, res) => {
+  try {
+    const { saleId } = req.params;
+    const { status, data } = await salesProductsService.deleteSale(+saleId);
+    return res.status(mapStatusHTTP(status)).json(data);
+  } catch (error) {
+    console.error(error.message);
+    return res.status(500).json({ error: 'Erro interno do servidor.' });
+  }
+};
+
 module.exports = {
   getSalesProducts,
   getSaleProductsById,
   postNewSale,
+  deleteSale,
 };

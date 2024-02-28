@@ -36,10 +36,20 @@ const createSaleProduct = async (saleData) => {
     } };
 };
 
+const deleteSale = async (saleId) => {
+  const findSaleById = await salesProductsModel.findById(saleId);
+  if (findSaleById.length < 1) {
+    return { status: 'NOT_FOUND', data: { message: 'Sale not found' } };
+  }
+  await salesProductsModel.deleteSale(saleId);
+  return { status: 'NOT_CONTENT', data: {} };
+};
+
 // . .
 
 module.exports = {
   getSalesProducts,
   getSaleProductsById,
   createSaleProduct,
+  deleteSale,
 };

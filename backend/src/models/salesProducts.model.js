@@ -61,6 +61,11 @@ const getProductsId = async (productId) => {
   return productIds;
 }; 
 
+const deleteSale = async (saleId) => {
+  const query = 'DELETE FROM sales_products WHERE sale_id = ?';
+  await connection.execute(query, [saleId]);
+};
+
 module.exports = {
   findAll,
   findById,
@@ -68,4 +73,5 @@ module.exports = {
   insertSalesProducts,
   insert,
   getProductsId,
+  deleteSale,
 };
